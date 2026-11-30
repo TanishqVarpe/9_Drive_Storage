@@ -4,6 +4,12 @@
 
 9Drive is a storage gateway web app for connecting multiple Google Drive accounts into one virtual storage dashboard. Users can register with email/password or Google, automatically connect their first Google Drive account during Google sign-in, track quota, upload files into a dedicated `9drive` Drive folder, organize files with virtual folders, preview files, sync MySQL from Google Drive, and let the backend route uploads to the Drive account with enough free space.
 
+## How 9Drive works
+
+9Drive coordinates your file manager and storage providers rather than replacing them. The browser sends requests and uploads to the backend, which authenticates the user, applies permissions, and streams file contents to the selected Google Drive account or S3-compatible storage. Uploaded contents are not kept on the application server's disk.
+
+MySQL stores the application's records, such as file metadata, sharing permissions, and virtual folders. Upload routing selects a connected destination according to its policy and available capacity. Google Drive files are kept in the provider's `9drive` folder, while virtual folders are managed by 9Drive as application data. This separation lets the app present files from multiple storage destinations in one interface.
+
 ## License
 
 Copyright 2026 Zenhosta
